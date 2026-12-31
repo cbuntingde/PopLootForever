@@ -1,0 +1,13 @@
+## Interface: 16001
+## Title: PopLoot Forever
+## Notes: A Forever-native loot filter: takes money, quest items, gear by quality, anything worth its vendor price, profession materials and stack top-ups, then pops a short summary of what was taken and what was left. Every setting, including quality, vendor price, pop position and the always/never item lists, is saved per character.
+## Author: Chris Bunting
+## Version: 1.2.1
+## Category: Bags, Inventory
+## SavedVariables: PopLootForeverDB
+## SavedVariablesPerCharacter: PopLootForeverCharDB
+## IconTexture: Interface\AddOns\PopLootForever\Media\PopLootForever
+## AddonCompartmentFunc: PopLootForever_OnCompartmentClick
+
+Core.lua
+UI.lua

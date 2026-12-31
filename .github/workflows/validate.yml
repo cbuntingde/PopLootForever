@@ -1,0 +1,31 @@
+name: Validate addon
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lua 5.1
+        run: sudo apt-get update && sudo apt-get install -y lua5.1
+      - name: Syntax check TOC-listed Lua files
+        run: |
+          set -e
+          for file in $(grep -E '^[^#[:space:]].*\.lua[[:space:]]*$' PopLootForever.toc); do
+            echo "luac5.1 -p $file"
+            luac5.1 -p "$file"
+          done
+      - name: Syntax check tests
+        run: |
+          luac5.1 -p tests/core.lua
+          luac5.1 -p tests/ui.lua
+      - name: Tests
+        run: |
+          lua5.1 tests/core.lua
+          lua5.1 tests/ui.lua
+      - name: Package and verify runtime ZIP
+        run: python3 tools/package.py

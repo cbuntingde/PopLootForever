@@ -1,0 +1,16 @@
+# Local build and scratch output
+dist/
+.local/
+__pycache__/
+*.pyc
+
+# IDE/editor files
+.vscode/
+.idea/
+.qoder/
+*.swp
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
