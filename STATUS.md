@@ -42,7 +42,7 @@ Package SHA-256 (source == ZIP entries):
 - **In-game verification pending** — offline checks only; no live acceptance on 1.60.1.71619 yet.
 - **LibForeverUI integration not implemented** — the house design standard calls for optional LibForeverUI with a styled fallback; only a custom fallback exists. `## OptionalDeps: LibForeverUI` must not be declared until the guarded integration exists.
 - **No release published** — version 1.2.1 exists only as source and a local `dist/` build; no tag or GitHub release.
-- **CI run pending** — workflow runs on push; confirm the first run is green on GitHub.
+- **CI** — GitHub Actions `Validate addon` passed on the initial push (run 52984537696, commit 48eb2e3).
 
 ## Next action
 
